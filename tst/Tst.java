@@ -1,8 +1,10 @@
 package tst;
 
+
 import java.util.Scanner;
 import  java.util.Arrays;
 import java.util.Locale;
+import java.util.ArrayList;
 
 public class Tst {
 
@@ -10,18 +12,55 @@ public class Tst {
         
         Scanner teclado = new Scanner(System.in) .useLocale(Locale.forLanguageTag("pt-BR"));
         
-           
 
-        double[] notas = new double[5];
+        //Variável que irá determinar a quantidade de elementos do ARRAY NOTAS
+        int quantidadealuno;
 
-        media(notas, teclado, 0);
+        // Validação para somenter aceitar número inteiro 
+        while (true) {
+            System.out.print("Digite a quantidade de alunos: ");
+
+            if (teclado.hasNextInt()) {
+                quantidadealuno = teclado.nextInt();
+                 teclado.nextLine(); // limpa o "Enter" do buffer
+                break;
+            } else {
+                System.out.println("Valor inválido! Tente novamente.");
+                teclado.nextLine(); // descarta tudo o que foi digitado
+            }
+        }       
+
+        // Valida se a entrada é maior que 0, enquanto não for maior que 0, irá solicitar novamente a inserção
+        while(quantidadealuno <= 0){   
+ 
+            System.out.println("Digite uma valor maior que 0");
+
+             while (true) {
+
+            if (teclado.hasNextInt()) {
+                quantidadealuno = teclado.nextInt();
+                 teclado.nextLine(); // limpa o "Enter" do buffer
+                break;
+            } else {
+                System.out.println("Valor inválido! Tente novamente.");
+                teclado.nextLine(); // descarta tudo o que foi digitado
+            }
+        }
+
+        }
+
+        double[] notas = new double[quantidadealuno];
+        media(notas, teclado, 0, quantidadealuno);
+    
     } 
 
 
+
+    
     
     // Método que recebe os valores e realiza as operações aritméticas. 
     // Dentro dela estão todos os outros métodos
-    public static double media(double[] notas, Scanner teclado, double soma) {
+    public static double media(double[] notas, Scanner teclado, double soma, int quantidadealuno) {
 
 
     // Laço que irá percorrer o array, e preenchendo cada posição com a média!  
@@ -124,12 +163,12 @@ public class Tst {
     }
 
 
+
     //ABAIXO ESTÃO OS CÓDIGOS QUE SERÃO EXECUTADOS, APÓS AS 5 VOLTAS DO LAÇO
 
-
     // Váriavel que ira calcular a média geral da turma
-    double MediaGeral = soma/5;
-
+    double MediaGeral = soma/quantidadealuno;
+ 
     //Exibe todos os valores do array
     System.out.printf("Notas da Turma   " + Arrays.toString(notas) + "\n");
     
@@ -139,7 +178,7 @@ public class Tst {
     //Irá exibir a média geral da turma.
     System.out.printf("A média geral da turma foi: %.2f%n", MediaGeral);
     return soma;   
-}
+} 
     
 
 //Método utilizado para identicar qual o menor/maior valor do array Notas!
@@ -184,7 +223,5 @@ public class Tst {
           }
         }
       }
-
     }
-
 }
